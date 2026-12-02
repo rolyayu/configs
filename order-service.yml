@@ -9,7 +9,7 @@ spring:
         enable.idempotence: true
         max.in.flight.requests.per.connection: 5
         delivery.timeout.ms: 20000
-        delivery.request.ms: 10000
+        request.timeout.ms: 10000
         linger.ms: 100
     topic:
       name: order_change_topic
