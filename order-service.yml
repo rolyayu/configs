@@ -15,6 +15,15 @@ spring:
       name: order_change_topic
     properties:
       schema.registry.url: http://localhost:8091
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pet_order_proj
+    username: pet_user
+    password: pet_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.default_schema: order_schema
 
 server:
   port: 8081
