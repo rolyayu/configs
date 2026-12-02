@@ -6,7 +6,7 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
     topic:
-      name: order_topics
+      name: order_change_topic
     properties:
       schema.registry.url: http://localhost:8091
       specific:

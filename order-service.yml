@@ -12,7 +12,7 @@ spring:
         delivery.request.ms: 10000
         linger.ms: 100
     topic:
-      name: order_topics
+      name: order_change_topic
     properties:
       schema.registry.url: http://localhost:8091
 
