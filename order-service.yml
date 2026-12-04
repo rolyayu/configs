@@ -11,6 +11,7 @@ spring:
         delivery.timeout.ms: 20000
         request.timeout.ms: 10000
         linger.ms: 100
+        value.subject.name.strategy: io.confluent.kafka.serializers.subject.RecordNameStrategy
     topic:
       name: order_change_topic
     properties:
