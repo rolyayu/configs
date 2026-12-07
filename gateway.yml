@@ -1,13 +1,13 @@
-spring:
-  cloud:
-    gateway:
-      server:
-        webmvc:
-          routes:
-            - id: order_routes
-              uri: lb://order-service
-              predicates:
-                - Path=/orders/**
+#spring:
+#  cloud:
+#    gateway:
+#      server:
+#        webmvc:
+#          routes:
+#            - id: order_routes
+#              uri: lb://order-service
+#              predicates:
+#                - Path=/orders/**
 
 server:
   port: 8812
