@@ -5,6 +5,8 @@ spring:
         webmvc:
           routes:
             - id: order_routes
+              filters:
+                - TokenRelay
               uri: lb://order-service
               predicates:
                 - Path=/orders/**
