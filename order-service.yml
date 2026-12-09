@@ -25,6 +25,20 @@ spring:
       ddl-auto: update
     properties:
       hibernate.default_schema: order_schema
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/certs
+
+app:
+    config:
+      keycloak:
+        url: http://localhost:8079
+        realm: pet-order-realm
+logging:
+    level:
+      org.apache.kafka.common.config: off
 
 server:
   port: 8081
