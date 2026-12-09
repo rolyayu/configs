@@ -1,4 +1,26 @@
 spring:
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            token-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/token
+            authorization-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/auth
+            user-name-attribute: preferred_username
+            user-info-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/userinfo
+            jwk-set-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/certs
+            user-info-authentication-method: header
+        registration:
+          banking-service-client:
+            provider: keycloak
+            client-id: banking-service-client
+            client-secret: Au6eAD2JgB5MH0G2tNrPLfKqObswfSPb
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:${server.port}/login/oauth2/code/keycloak
+            scope: openid
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/certs
   cloud:
     gateway:
       server:
@@ -6,10 +28,22 @@ spring:
           routes:
             - id: order_routes
               filters:
-                - TokenRelay
+                - TokenRelay=
               uri: lb://order-service
               predicates:
                 - Path=/orders/**
+
+app:
+  config:
+    keycloak:
+      url: http://localhost:8079
+      realm: pet-order-realm
+
+management:
+  endpoint:
+    web:
+      exposure:
+        include: '*'
 
 server:
   port: 8812
