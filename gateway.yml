@@ -11,10 +11,10 @@ spring:
             jwk-set-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/certs
             user-info-authentication-method: header
         registration:
-          banking-service-client:
+          gateway-client:
             provider: keycloak
-            client-id: banking-service-client
-            client-secret: Au6eAD2JgB5MH0G2tNrPLfKqObswfSPb
+            client-id: pet-order-gateway-client
+            client-secret: yP1ifFBLD0O4iqemuBiVRAi1g0FmTkBO
             authorization-grant-type: authorization_code
             redirect-uri: http://localhost:${server.port}/login/oauth2/code/keycloak
             scope:
