@@ -33,6 +33,10 @@ app:
       url: http://localhost:8079
       realm: pet-order-realm
 
+logging:
+  level:
+    org.apache.kafka.common.config: off
+
 server:
   port: 0
 
