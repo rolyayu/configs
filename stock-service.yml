@@ -12,6 +12,20 @@ spring:
       specific:
         avro:
           reader: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pet_order_proj
+    username: pet_user
+    password: pet_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.default_schema: stock_schema
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/certs
 
 server:
   port: 0
