@@ -36,6 +36,12 @@ spring:
               uri: lb://order-service
               predicates:
                 - Path=/orders/**
+            - id: stock_routes
+              filters:
+                - TokenRelay=
+              uri: lb://stock-service
+              predicates:
+                - Path=/products/**
 
 app:
   config:
