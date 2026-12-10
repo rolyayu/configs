@@ -27,6 +27,12 @@ spring:
         jwt:
           jwk-set-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/certs
 
+app:
+  config:
+    keycloak:
+      url: http://localhost:8079
+      realm: pet-order-realm
+
 server:
   port: 0
 
