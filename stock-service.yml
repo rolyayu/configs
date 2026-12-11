@@ -4,11 +4,12 @@ spring:
     consumer:
       group-id: stock-service-group
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
     topic:
       name: order_change_topic
     properties:
       schema.registry.url: http://localhost:8091
+      spring.deserializer.value.delegate.class: io.confluent.kafka.serializers.KafkaAvroDeserializer
       specific:
         avro:
           reader: true
