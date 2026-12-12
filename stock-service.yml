@@ -19,6 +19,7 @@ spring:
     topics:
       order_create_update_topic: order_change_topic
       order_rejected_topic: order_rejected_topic
+      order_approved_topic: order_approved_topic
     properties:
       schema.registry.url: http://localhost:8091
       spring.deserializer.value.delegate.class: io.confluent.kafka.serializers.KafkaAvroDeserializer
