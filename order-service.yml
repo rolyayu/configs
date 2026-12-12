@@ -12,8 +12,9 @@ spring:
         request.timeout.ms: 10000
         linger.ms: 100
         value.subject.name.strategy: io.confluent.kafka.serializers.subject.RecordNameStrategy
-    topic:
-      name: order_change_topic
+    topics:
+      order_create_update_topic: order_change_topic
+      order_rejected_topc: order_rejected_topic
     properties:
       schema.registry.url: http://localhost:8091
   datasource:
