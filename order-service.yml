@@ -23,7 +23,7 @@ spring:
     password: pet_pass
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     properties:
       hibernate.default_schema: order_schema
   security:
@@ -31,6 +31,10 @@ spring:
       resourceserver:
         jwt:
           jwk-set-uri: ${app.config.keycloak.url}/realms/${app.config.keycloak.realm}/protocol/openid-connect/certs
+  flyway:
+    enabled: true
+    locations: classpath:migrations
+    baseline-on-migrate: true
 
 app:
     config:
