@@ -35,6 +35,8 @@ spring:
     enabled: true
     locations: classpath:migrations
     baseline-on-migrate: true
+    schemas: order_schema
+    create-schemas: true
 
 app:
     config:

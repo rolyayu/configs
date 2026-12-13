@@ -44,6 +44,8 @@ spring:
     enabled: true
     locations: classpath:migrations
     baseline-on-migrate: true
+    schemas: stock_schema
+    create-schemas: true
 
 app:
   config:
