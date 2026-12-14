@@ -14,7 +14,7 @@ spring:
           gateway-client:
             provider: keycloak
             client-id: pet-order-gateway-client
-            client-secret: yP1ifFBLD0O4iqemuBiVRAi1g0FmTkBO
+            client-secret: ${KEYCLOAK_SECRET}
             authorization-grant-type: authorization_code
             redirect-uri: http://localhost:${server.port}/login/oauth2/code/keycloak
             scope:
