@@ -1,5 +1,9 @@
 spring:
   kafka:
+    listener:
+      observation-enabled: true
+    template:
+      observation-enabled: true
     bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
     producer:
       acks: all
@@ -54,3 +58,21 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0  # 100% sampling for development
+  otlp:
+    metrics:
+      export:
+        url: http://127.0.0.1:4318/v1/metrics
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://127.0.0.1:4318/v1/traces
+    logging:
+      export:
+        otlp:
+          endpoint: http://127.0.0.1:4318/v1/logs
