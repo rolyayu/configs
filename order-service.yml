@@ -29,7 +29,20 @@ spring:
     hibernate:
       ddl-auto: validate
     properties:
-      hibernate.default_schema: order_schema
+      hibernate:
+        default_schema: order_schema
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region:
+            factory_class: jcache
+        javax:
+          cache:
+            provider: org.ehcache.jsr107.EhcacheCachingProvider
+            url: classpath:ehcache.xml
+            missing_cache_strategy: create
+        show_sql: true
+        format_sql: true
   security:
     oauth2:
       resourceserver:
